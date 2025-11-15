@@ -66,12 +66,8 @@ def train_chess_model(
     try:
         engine = chess.engine.SimpleEngine.popen_uci("/usr/games/stockfish")
         engine.configure({"Threads": 2, "Hash": 128})
-        print(f"✓ Stockfish initialized")
-        print(f"  Depth: {stockfish_depth}")
-        print(f"  Time per position: {stockfish_time}s")
     except Exception as e:
-        print(f"✗ Could not initialize Stockfish: {e}")
-        print("Falling back to material evaluation")
+        print(f"Could not initialize Stockfish: {e}")
         engine = None
     
     class ChessEvaluationNet(nn.Module):
@@ -496,9 +492,6 @@ def train_chess_model(
         old_lr = optimizer.param_groups[0]['lr']
         scheduler.step(val_loss)
         new_lr = optimizer.param_groups[0]['lr']
-        
-        if new_lr != old_lr:
-            print(f"  Learning rate reduced: {old_lr:.6f} → {new_lr:.6f}")
         
         current_lr = optimizer.param_groups[0]['lr']
         
